@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriPulse | AI Fitness & Diet Coach</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-900 text-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-5xl w-full bg-gray-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row">
+
+        <!-- Left Banner -->
+        <div
+            class="md:w-1/3 bg-gradient-to-br from-indigo-600 to-purple-700 p-10 flex flex-col justify-between text-white hidden md:flex">
+            <div>
+                <h1 class="text-4xl font-bold mb-4">NutriPulse AI</h1>
+                <p class="text-indigo-100 text-lg">Your personalized Dietician & Fitness Coach.</p>
+            </div>
+            <div class="space-y-4">
+                <div class="flex items-center space-x-3">
+                    <span class="bg-white/20 p-2 rounded-lg">🥗</span>
+                    <span>Scientific Meal Plans</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="bg-white/20 p-2 rounded-lg">🏋️</span>
+                    <span>Goal-Oriented Workouts</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="bg-white/20 p-2 rounded-lg">📊</span>
+                    <span>Metabolic Analysis</span>
+                </div>
+            </div>
+            <div class="text-sm opacity-75">
+                &copy; 2026 NutriPulse AI
+            </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="md:w-2/3 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-8 text-white">Create Your Plan</h2>
+
+            <form action="/recommend" method="post" class="space-y-6">
+
+                <!-- Personal Details -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Age</label>
+                        <input type="number" name="age" required
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                            placeholder="Years">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Gender</label>
+                        <select name="gender"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Weight (kg)</label>
+                        <input type="number" step="0.1" name="weight" required
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                            placeholder="Ex: 70">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Height (inches)</label>
+                        <input type="number" step="0.1" name="height" required
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none"
+                            placeholder="Ex: 68 (5'8&quot;)">
+                    </div>
+                </div>
+
+                <!-- Goals & Activity -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Your Goal</label>
+                        <select name="goal"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="Weight Loss">Weight Loss</option>
+                            <option value="Muscle Gain">Muscle Gain (Build Mass)</option>
+                            <option value="Maintenance">Maintain Weight</option>
+                            <option value="Lean Bulk">Lean Bulk (Gain Muscle, lose fat)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Activity Level</label>
+                        <select name="activity_level"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="sedentary">Sedentary (Little/No Exercise)</option>
+                            <option value="light">Lightly Active (1-3 days/week)</option>
+                            <option value="moderate">Moderately Active (3-5 days/week)</option>
+                            <option value="active">Very Active (6-7 days/week)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Diet Type</label>
+                        <select name="veg_or_nonveg"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="Non-Vegetarian">Non-Vegetarian</option>
+                            <option value="Vegetarian">Vegetarian</option>
+                            <option value="Vegan">Vegan</option>
+                            <option value="Eggetarian">Eggetarian</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Food Preference</label>
+                        <select name="foodtype"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <option value="North Indian">North Indian</option>
+                            <option value="South Indian">South Indian</option>
+                            <option value="Bengali">Bengali</option>
+                            <option value="Maharashtrian">Maharashtrian</option>
+                            <option value="Continental">Continental</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Med Conditions</label>
+                        <input type="text" name="disease" value="None"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-1">Allergies</label>
+                        <input type="text" name="allergics" value="None"
+                            class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:ring-2 focus:ring-indigo-500 outline-none">
+                    </div>
+                </div>
+
+                <div class="hidden">
+                    <input type="text" name="region" value="India">
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-xl transition duration-300 transform hover:scale-[1.01] shadow-lg mt-6">
+                    🚀 Generate My Plan
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
